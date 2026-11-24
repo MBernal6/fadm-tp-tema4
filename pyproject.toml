@@ -1,0 +1,41 @@
+[project]
+name = "fadm"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "statsmodels",
+    "scikit-learn",
+    "matplotlib",
+    "seaborn",
+    "jupyterlab",
+    "ipykernel",
+    "ucimlrepo",
+    "openpyxl",
+    "pyarrow",
+]
+
+[dependency-groups]
+dev = [
+    "python-pptx",
+    "nbformat",
+    "nbclient",
+    "nbconvert",
+    "ruff",
+    "jupytext>=1.19.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# Las fuentes jupytext tienen celdas markdown con párrafos largos en español.
+"curso/**/notebooks/src/*.py" = ["E501", "E402"]
